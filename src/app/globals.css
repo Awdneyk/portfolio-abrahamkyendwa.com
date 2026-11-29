@@ -1,91 +1,245 @@
 @import "tailwindcss";
 
-:root {
-  --background: #111827;
-  --foreground: #ffffff;
+@theme {
+  --color-bg: #0e0e0c;
+  --color-ink: #eceae4;
+  --color-muted: #a6a499;
+  --color-faint: #7d7b71;
+  --color-accent: #c9d96e;
+  --color-line: rgba(236, 234, 228, 0.12);
+  --color-line-strong: rgba(236, 234, 228, 0.25);
+  --color-nav-line: rgba(236, 234, 228, 0.08);
+
+  --ease-in: initial;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-poppins);
-  --font-mono: var(--font-poppins);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-logo: var(--font-danfo), serif;
 }
 
-/* Ensure all elements inherit the font properly */
-* {
-  font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-weight: 200;
+/* ---------- Base ---------- */
+
+html {
+  background: var(--color-bg);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.content-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
 }
 
-@media (min-width: 640px) {
-  .content-container {
-    padding: 0 2rem;
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Keeps #work clear of the sticky nav when jumped to. */
+[id] {
+  scroll-margin-top: 88px;
+}
+
+/* Mono labels: 12–13px, uppercase, tracked. */
+.label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Touch devices: every link and control gets a 44px hit target. */
+@media (pointer: coarse) {
+  .tap {
+    display: inline-flex;
+    align-items: center;
+    /* Flex drops the literal space between a label and its arrow. */
+    column-gap: 0.3em;
+    min-height: 44px;
   }
 }
 
-.button {
-  @apply inline-flex items-center justify-center px-6 py-3 border border-transparent 
-  text-base font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 
-  focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all;
+/* ---------- Interactive states ---------- */
+/* CSS transitions (not keyframes) so hovers retarget mid-flight. */
+
+.link,
+.logo {
+  transition: color 150ms var(--ease-out);
 }
 
-.profile-img {
-  border-radius: 50%;
-  border: 4px solid #333;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 2px;
+  white-space: nowrap;
+  transition:
+    color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
 }
 
-.section-heading {
-  @apply text-3xl md:text-4xl lg:text-5xl font-bold mb-6 md:mb-8;
+.btn:active,
+.press:active {
+  transform: scale(0.97);
 }
 
-/* Legacy card class - replaced with LiquidGlassCard component */
-.card {
-  @apply bg-gray-900 rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300;
+.press {
+  transition:
+    color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
 }
 
-input, textarea {
-  @apply bg-gray-800 text-white rounded-md px-4 py-2 w-full border border-gray-700 focus:border-gray-500 focus:ring-1 focus:ring-gray-500 outline-none;
-}
-
-/* Highlight text */
-.highlight {
-  @apply text-blue-400;
-}
-.font-murs {
-  font-family: var(--font-murs);
-  letter-spacing: 0.02em;
-}
-
-/* Liquid glass technology belt with smooth pause/resume functionality */
-@keyframes tech-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-33.33%);
+@media (pointer: coarse) {
+  .btn {
+    min-height: 44px;
   }
 }
 
-.tech-scroll-container {
-  animation: tech-scroll 60s linear infinite;
-  animation-fill-mode: forwards;
-  will-change: transform;
+/* Arrow glyphs that nudge when their link is hovered. */
+.arrow {
+  display: inline-block;
+  transition: transform 150ms var(--ease-out);
 }
 
+.work-row {
+  transition:
+    color 200ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+.work-row:active {
+  transform: scale(0.99);
+}
+
+.work-row .row-arrow {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+/* The one deliberately slower hover — the signature moment. */
+.hero-name {
+  cursor: default;
+  letter-spacing: 0.01em;
+  transition:
+    color 400ms var(--ease-out),
+    letter-spacing 400ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover,
+  .logo:hover,
+  .work-row:hover,
+  .hero-name:hover {
+    color: var(--color-accent);
+  }
+
+  .btn:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .hero-name:hover {
+    letter-spacing: 0.025em;
+  }
+
+  .work-row:hover .row-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  a:hover > .arrow-down {
+    transform: translateY(2px);
+  }
+
+  a:hover > .arrow-ne {
+    transform: translate(2px, -2px);
+  }
+
+  a:hover .arrow-prev {
+    transform: translateX(-3px);
+  }
+
+  a:hover .arrow-next {
+    transform: translateX(3px);
+  }
+}
+
+/* ---------- Load entrance ---------- */
+/* Pure CSS so it runs on the compositor before hydration. */
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+}
+
+/* `backwards`, not `both`: holds the from-state during the delay, then
+   releases it so no `filter: blur(0)` layer lingers on the text. */
+.enter {
+  animation: enter 600ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* ---------- Photo ---------- */
+
+.feather {
+  -webkit-mask-image: radial-gradient(
+    circle closest-side,
+    #000 68%,
+    rgba(0, 0, 0, 0.4) 84%,
+    transparent 99%
+  );
+  mask-image: radial-gradient(circle closest-side, #000 68%, rgba(0, 0, 0, 0.4) 84%, transparent 99%);
+}
+
+/* ---------- Reduced motion: nothing moves ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+
+  .btn:active,
+  .press:active,
+  .work-row:active {
+    transform: none;
+  }
+
+  .work-row .row-arrow,
+  .arrow {
+    transform: none !important;
+  }
+
+  .hero-name,
+  .hero-name:hover {
+    letter-spacing: 0.01em;
+  }
+}
