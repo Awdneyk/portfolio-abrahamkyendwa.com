@@ -11,6 +11,7 @@ Judgment calls made while building the redesign from `design_handoff_portfolio_r
 - Deleted the Next starter SVGs in `public/`, `directory.txt`, the old fonts/icons/types/utils folders, the contact page and form, and the old `/projects` index with its stock images. There was no contact API route to delete.
 - `package-lock.json` is stale until `npm install` runs, since Node wasn't installed when the code was written.
 - Added `sitemap.ts` and `robots.ts` for SEO. `metadataBase` is `https://abrahamkyendwa.com`.
+- Fonts are self-hosted with `next/font/local` (latin subset woff2 files in `src/fonts/`, all OFL), not `next/font/google`. A Vercel build failed when Google Fonts served Archivo URLs without a file extension, which crashes Next's font loader. Self-hosting removes the network dependency from the build. Archivo is one variable file covering 400–700.
 - Recolored `favicon.svg` to the new tokens. It still uses system-ui text because Danfo can't be embedded in a favicon without outlining it.
 
 ## Tokens & accessibility

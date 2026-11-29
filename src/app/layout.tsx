@@ -1,34 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Archivo, Danfo, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Nav } from "@/components/Nav";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Self-hosted Google Fonts (latin subset, OFL). Fetching them from Google at
+// build time broke Vercel builds when Google served extensionless font URLs.
+
+const archivo = localFont({
+  src: "../fonts/archivo-latin-var.woff2",
+  weight: "400 700",
   variable: "--font-archivo",
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const plexMono = localFont({
+  src: [
+    { path: "../fonts/ibm-plex-mono-latin-400.woff2", weight: "400" },
+    { path: "../fonts/ibm-plex-mono-latin-500.woff2", weight: "500" },
+  ],
   variable: "--font-plex-mono",
   display: "swap",
 });
 
-const anton = Anton({
-  subsets: ["latin"],
+const anton = localFont({
+  src: "../fonts/anton-latin-400.woff2",
   weight: "400",
   variable: "--font-anton",
   display: "swap",
 });
 
-const danfo = Danfo({
-  subsets: ["latin"],
+const danfo = localFont({
+  src: "../fonts/danfo-latin-400.woff2",
+  weight: "400",
   variable: "--font-danfo",
   display: "swap",
 });
