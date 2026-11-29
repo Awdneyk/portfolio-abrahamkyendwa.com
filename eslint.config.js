@@ -20,6 +20,7 @@ export default [
       'build/**',
       'dist/**',
       'out/**',
+      'next-env.d.ts',
       '**/*.config.js',
       '**/*.config.ts',
     ],
@@ -30,7 +31,6 @@ export default [
   ),
   {
     rules: {
-      '@next/next/no-img-element': 'off',
       'react/no-unescaped-entities': 'off',
       '@typescript-eslint/no-unused-vars': 'warn',
       'no-console': 'warn',

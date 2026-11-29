@@ -1,47 +1,79 @@
-// In src/app/layout.tsx
-import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
-import localFont from "next/font/local";
+import type { Metadata, Viewport } from "next";
+import { Anton, Archivo, Danfo, IBM_Plex_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Nav } from "@/components/Nav";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import FloatingActionButton from "@/components/FloatingActionButton";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-archivo",
+  display: "swap",
 });
 
-
-// Murs Gothic font
-const mursGothic = localFont({
-  src: '../fonts/MursGothic.woff',
-  variable: '--font-murs',
-  display: 'swap',
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
 });
+
+const anton = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-anton",
+  display: "swap",
+});
+
+const danfo = Danfo({
+  subsets: ["latin"],
+  variable: "--font-danfo",
+  display: "swap",
+});
+
+const description =
+  "Electrical & Electronic Engineering student at the University of Nairobi. I build circuits, embedded systems & algorithms.";
 
 export const metadata: Metadata = {
-  title: "Abraham - Electrical Engineering Portfolio",
-  description: "Portfolio showcasing electrical engineering projects and expertise",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Abraham Kyendwa — Work",
+    template: "Abraham Kyendwa — %s",
+  },
+  description,
+  openGraph: {
+    type: "website",
+    siteName: "Abraham Kyendwa",
+    title: "Abraham Kyendwa",
+    description,
+    url: "/",
+    locale: "en_KE",
+  },
+  twitter: {
+    card: "summary",
+    title: "Abraham Kyendwa",
+    description,
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#0E0E0C",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${poppins.variable} ${mursGothic.variable} antialiased bg-gray-900 text-white min-h-screen flex flex-col`}
-      >
-        <Navbar />
-        <main className="flex-grow pt-16">
-          {children}
-        </main>
-        <Footer />
-        <FloatingActionButton />
+    <html
+      lang="en"
+      className={`${archivo.variable} ${plexMono.variable} ${anton.variable} ${danfo.variable}`}
+    >
+      <body className="min-h-dvh">
+        <Nav />
+        {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
