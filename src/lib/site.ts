@@ -10,7 +10,11 @@ export const links = {
 } as const;
 
 /** Set to an image in /public (e.g. "/images/abraham.jpg") to replace the placeholder. */
-export const photo: { src: string; width: number; height: number } | null = null;
+export const photo: { src: string; width: number; height: number } | null = {
+  src: "/images/photoofme.jpg",
+  width: 400,
+  height: 400,
+};
 
 export const bio = [
   "I'm Abraham. I got into engineering the usual way — taking things apart and occasionally getting them back together. These days I study Electrical & Electronic Engineering at the University of Nairobi, and the habit hasn't changed much: I'm happiest somewhere between a schematic and a terminal, figuring out why the thing that should work doesn't.",
